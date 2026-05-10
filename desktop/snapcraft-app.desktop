@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=SnapCraft
+Exec=snapcraft-app
+Icon=snapcraft-app
+Categories=Graphics;Utility;
+StartupNotify=true
