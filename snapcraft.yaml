@@ -1,17 +1,19 @@
-name: snapcraft-snapcraft
+name: snapcraft-app
 version: '0.1'
 summary: SnapCraft minimal scaffold
 description: |
-  SnapCraft minimal scaffold for development.
+  SnapCraft minimal scaffold for development. This snap is built from the
+  Tauri backend and the frontend assets.
 
 grade: devel
 confinement: devmode
 
 parts:
   frontend:
-    plugin: nil
+    plugin: nodejs
+    node-engine: 18
+    source: .
     override-build: |
-      set -e
       npm install
       npm run build
       mkdir -p $SNAPCRAFT_PART_INSTALL/frontend
@@ -28,6 +30,12 @@ parts:
       cp target/release/snapcraft_tauri $SNAPCRAFT_PART_INSTALL/bin/
 
 apps:
-  snapcraft:
+  snapcraft-app:
     command: bin/snapcraft_tauri
-    plugs: [network]
+    plugs:
+      - network
+      - home
+      - x11
+      - wayland
+      - browser-support
+    desktop: share/applications/snapcraft-app.desktop
