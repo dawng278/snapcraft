@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { invoke } from '@tauri-apps/api/tauri'
+import Canvas from './components/Editor/Canvas'
 
 export default function App() {
   const [greeting, setGreeting] = useState('')
@@ -20,6 +21,8 @@ export default function App() {
       <p>Welcome. This is a minimal scaffold (Tauri + React).</p>
       <button onClick={callGreet}>Call backend demo</button>
       {greeting && <p><strong>{greeting}</strong></p>}
+
+      <Canvas />
     </div>
   )
 }
