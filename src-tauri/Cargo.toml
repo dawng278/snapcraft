@@ -1,0 +1,8 @@
+[package]
+name = "snapcraft_tauri"
+version = "0.1.0"
+authors = ["snapcraft <dev@local>"]
+edition = "2021"
+
+[dependencies]
+tauri = { version = "^1", features = ["api-all"] }
